@@ -1,0 +1,38 @@
+{
+  "name": "oncofusion-ai-e2e-tests",
+  "version": "2.0.0",
+  "description": "Production-Ready End-to-End Automation Framework — OncoFusion AI (Selenium Web + Appium Mobile) with POM Architecture and Multi-Format Reporting",
+  "main": "run-all-tests.js",
+  "scripts": {
+    "test:web": "node run-web-tests.js",
+    "test:mobile": "node run-mobile-tests.js",
+    "test:all": "node run-all-tests.js",
+    "report:all": "node reports/report-orchestrator.js",
+    "report:excel": "node reports/excel-generator.js",
+    "report:html": "node reports/html-reporter.js",
+    "report:csv": "node reports/csv-reporter.js",
+    "report:junit": "node reports/junit-reporter.js",
+    "clean": "node -e \"const fs=require('fs'); ['output/screenshots','output/reports','output/logs'].forEach(d=>fs.rmSync(d,{recursive:true,force:true})); console.log('Clean done.');\""
+  },
+  "keywords": ["selenium","appium","e2e","oncofusion","pom","testing","excel","html","junit","csv"],
+  "author": "OncoFusion AI Automation Team",
+  "license": "MIT",
+  "dependencies": {
+    "selenium-webdriver": "^4.20.0",
+    "chromedriver": "^126.0.0",
+    "webdriverio": "^8.38.0",
+    "exceljs": "^4.4.0",
+    "dotenv": "^16.4.0",
+    "xml2js": "^0.6.2",
+    "csv-writer": "^1.6.0",
+    "winston": "^3.13.0",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "mocha": "^10.7.0",
+    "chai": "^4.4.0",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.3.0",
+    "mochawesome-report-generator": "^6.2.0"
+  }
+}
