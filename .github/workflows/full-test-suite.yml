@@ -19,14 +19,12 @@ jobs:
       - name: Setup Node.js Environment
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: 'nodejs_reports/package-lock.json'
+          node-version: '22'
 
       - name: Install Test Suite Dependencies
         run: |
           cd nodejs_reports
-          npm ci || npm install
+          npm install
 
       - name: Execute 300+ Test Suite & Excel Generator
         run: |
