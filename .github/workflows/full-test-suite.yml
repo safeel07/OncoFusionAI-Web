@@ -1,0 +1,43 @@
+name: 300+ Comprehensive Test Suite & Deployment Check
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  run-300-test-suite:
+    name: Run 300+ UI/UX, Functional, Unit & Validation Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'nodejs_reports/package-lock.json'
+
+      - name: Install Test Suite Dependencies
+        run: |
+          cd nodejs_reports
+          npm ci || npm install
+
+      - name: Execute 300+ Test Suite & Excel Generator
+        run: |
+          cd nodejs_reports
+          node run-300-tests.js
+
+      - name: Upload Excel Test Report Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: OncoFusion_300Plus_Test_Excel_Report
+          path: |
+            nodejs_reports/output/OncoFusion_AI_300Plus_Test_Report.xlsx
+            nodejs_reports/output/test-300-summary.json
+          retention-days: 30
