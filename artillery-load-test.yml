@@ -1,0 +1,34 @@
+config:
+  target: "{{ $processEnvironment.BASE_URL || 'https://safeel07.github.io/OncoFusionAI-Web/' }}"
+  phases:
+    # 1. Baseline Load Test: 100 Virtual Users continuous for 60s
+    - name: "Baseline Load Test (100 VUs continuous)"
+      duration: 60
+      arrivalRate: 100
+      maxVusers: 100
+    # 2. Ramp-up Stress Test Phase: 10 to 500 VUs over 60s
+    - name: "Stress Ramp-up Phase"
+      duration: 60
+      arrivalRate: 10
+      rampto: 500
+    # 3. Spike Test Phase: Sustained High Load
+    - name: "Spike Sustained Peak Phase"
+      duration: 30
+      arrivalRate: 500
+  defaults:
+    headers:
+      User-Agent: "Artillery-OncoFusion-LoadTest/1.0"
+      Accept: "text/html,application/xhtml+xml"
+  ensure:
+    p95: 500
+    p99: 1500
+    maxErrorRate: 5
+
+scenarios:
+  - name: "Clinical Dashboard & Asset Health Verification"
+    flow:
+      - get:
+          url: "/"
+          expect:
+            - statusCode: 200
+      - think: 1
