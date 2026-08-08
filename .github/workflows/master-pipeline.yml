@@ -21,6 +21,8 @@ jobs:
   build-and-deploy:
     name: Build and Deploy to GitHub Pages
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
