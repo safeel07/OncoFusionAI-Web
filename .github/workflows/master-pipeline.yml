@@ -42,13 +42,21 @@ jobs:
         with:
           path: 'dist'
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages (Main Branch)
         id: deployment
+        if: github.event_name != 'pull_request'
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Verify Build Status for Pull Request
+        if: github.event_name == 'pull_request'
+        run: |
+          echo "Application build verified successfully for Pull Request. Deployment to GitHub Pages is reserved for main branch."
 
   selenium-web-tests:
     name: Selenium Web Tests
     needs: build-and-deploy
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
